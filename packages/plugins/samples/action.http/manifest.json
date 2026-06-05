@@ -1,0 +1,42 @@
+{
+  "id": "action.http",
+  "name": "HTTP Request",
+  "version": "1.0.0",
+  "description": "Sample HTTP action plugin for CLI validation",
+  "category": "action",
+  "compatibleWorkflowSchema": ["1.0.0"],
+  "entry": "./handler.js",
+  "ai_hints": {
+    "natural_language_keywords": ["http", "request", "api", "fetch"],
+    "purpose_description": "Makes an HTTP request to an external API"
+  },
+  "inputs": {
+    "properties": {
+      "url": { "type": "string" },
+      "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE"] },
+      "body": { "type": "object" }
+    },
+    "required": ["url"]
+  },
+  "outputs": {
+    "properties": {
+      "statusCode": { "type": "integer" },
+      "body": { "type": "object" }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "baseUrl": { "type": "string", "format": "uri" },
+      "headers": { "type": "object" }
+    }
+  },
+  "auth": {
+    "type": "api_key",
+    "scopes": ["http:write"]
+  },
+  "runtime": {
+    "isolation": "worker",
+    "timeoutMs": 30000
+  }
+}

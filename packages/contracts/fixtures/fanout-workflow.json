@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "33333333-3333-3333-3333-333333333333",
+  "name": "Fanout Flow",
+  "description": "Trigger fans out to parallel notify and log actions",
+  "entrypoints": ["node_trigger_1"],
+  "nodes": [
+    {
+      "id": "node_trigger_1",
+      "type": "trigger.webhook",
+      "config": { "path": "/events" }
+    },
+    {
+      "id": "node_notify_1",
+      "type": "action.notify",
+      "inputBindings": {
+        "message": "Event: {{node_trigger_1.output.event_type}}"
+      }
+    },
+    {
+      "id": "node_log_1",
+      "type": "action.log",
+      "inputBindings": {
+        "data": "{{node_trigger_1.output}}"
+      }
+    },
+    {
+      "id": "node_aggregate_1",
+      "type": "action.aggregate",
+      "inputBindings": {
+        "notify_result": "{{node_notify_1.output}}",
+        "log_result": "{{node_log_1.output}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_notify_1"
+    },
+    {
+      "id": "edge_2",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_log_1"
+    },
+    {
+      "id": "edge_3",
+      "sourceNode": "node_notify_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_aggregate_1"
+    },
+    {
+      "id": "edge_4",
+      "sourceNode": "node_log_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_aggregate_1"
+    }
+  ],
+  "metadata": {
+    "tenantId": "660e8400-e29b-41d4-a716-446655440000",
+    "tags": ["fixture", "fanout"]
+  }
+}

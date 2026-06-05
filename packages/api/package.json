@@ -1,0 +1,42 @@
+{
+  "name": "@flowforge/api",
+  "version": "0.1.0",
+  "description": "FlowForge Layer 3 REST API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "node --watch dist/server.js",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@flowforge/ai": "0.1.0",
+    "@flowforge/canvas-core": "0.1.0",
+    "@flowforge/contracts": "0.1.0",
+    "@flowforge/engine": "0.1.0",
+    "@flowforge/google": "0.1.0",
+    "@flowforge/ingress": "0.1.0",
+    "@flowforge/plugin-sdk": "0.1.0",
+    "@flowforge/plugins": "0.1.0",
+    "@flowforge/storage": "0.1.0",
+    "@flowforge/whatsapp-web": "0.1.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

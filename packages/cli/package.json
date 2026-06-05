@@ -1,0 +1,26 @@
+{
+  "name": "@flowforge/cli",
+  "version": "0.1.0",
+  "description": "FlowForge local developer CLI",
+  "type": "module",
+  "bin": {
+    "flowforge": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@flowforge/contracts": "0.1.0",
+    "@flowforge/engine": "0.1.0",
+    "@flowforge/plugin-sdk": "0.1.0",
+    "@flowforge/plugins": "0.1.0",
+    "@flowforge/storage": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

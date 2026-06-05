@@ -1,0 +1,28 @@
+{
+  "name": "@flowforge/agent-runtime",
+  "version": "0.1.0",
+  "description": "FlowForge AI agent runtime — tool-calling loop, memory, model adapters",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@flowforge/canvas-core": "*",
+    "@flowforge/contracts": "*",
+    "@flowforge/plugin-sdk": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

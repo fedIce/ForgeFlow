@@ -1,0 +1,18 @@
+{
+  "name": "@flowforge/widget-booking",
+  "version": "0.1.0",
+  "description": "FlowForge booking widget script-tag embed",
+  "type": "module",
+  "main": "./dist/widget-booking.js",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

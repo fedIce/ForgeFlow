@@ -1,0 +1,23 @@
+{
+  "name": "@flowforge/plugins",
+  "version": "0.1.0",
+  "description": "FlowForge built-in reference plugins",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@flowforge/agent-runtime": "0.1.0",
+    "@flowforge/contracts": "0.1.0",
+    "@flowforge/google": "0.1.0",
+    "@flowforge/plugin-sdk": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

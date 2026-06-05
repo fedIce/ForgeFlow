@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "22222222-2222-2222-2222-222222222222",
+  "name": "Restaurant Voice Receptionist",
+  "description": "Inbound Twilio voice receptionist with booking validation and confirmation",
+  "entrypoints": ["node_trigger_1"],
+  "nodes": [
+    {
+      "id": "node_trigger_1",
+      "type": "trigger.voice.twilio",
+      "config": {
+        "phoneNumber": "+15558675310",
+        "credentialRef": "default",
+        "conversationMode": "receptionist",
+        "maxTurns": 12,
+        "gatherTimeoutSec": 5,
+        "systemGreeting": "Thank you for calling. I can help you book a table. How many people and what date and time work for you?"
+      }
+    },
+    {
+      "id": "node_ai_1",
+      "type": "ai_agent.tools",
+      "config": {
+        "promptSource": "fromInput",
+        "systemMessage": "You are a friendly restaurant receptionist. Collect party size, date and time, and customer name. After the caller provides any fact, append a short Call Log note once (operation append). Review call log notes before asking questions — do not repeat information already recorded. Ask only for missing required fields. Call validate booking when party size, datetime, and customer name are collected. Do NOT ask \"Is there anything else I can help you with?\" until validate booking returns valid:true. After confirm booking succeeds, Voice Speak a brief confirmation with endCall:true to hang up. Keep replies short for phone calls. Always use Voice Speak each turn.",
+        "sessionId": "{{node_trigger_1.output.provider_event_id}}",
+        "maxIterations": 6,
+        "autofillToolConfig": true
+      }
+    },
+    {
+      "id": "node_model_1",
+      "type": "ai_model.gemini",
+      "config": {
+        "credentialRef": "default",
+        "model": "gemini-2.5-flash",
+        "temperature": 0.2
+      }
+    },
+    {
+      "id": "node_memory_1",
+      "type": "ai_memory.window",
+      "config": { "windowSize": 10 }
+    },
+    {
+      "id": "node_call_log_1",
+      "type": "action.call.log",
+      "config": {}
+    },
+    {
+      "id": "node_validate_booking_1",
+      "type": "action.validate.booking",
+      "config": { "allowAgentAutofill": true }
+    },
+    {
+      "id": "node_confirm_booking_1",
+      "type": "action.booking.confirm",
+      "config": { "allowAgentAutofill": true }
+    },
+    {
+      "id": "node_restaurant_notify_1",
+      "type": "action.restaurant.notify",
+      "config": {}
+    },
+    {
+      "id": "node_voice_speak_1",
+      "type": "action.voice.speak",
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_exec_1",
+      "edgeKind": "execution",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_ai_1",
+      "targetHandle": "default"
+    },
+    {
+      "id": "edge_attach_model",
+      "edgeKind": "attachment",
+      "attachmentType": "chatModel",
+      "sourceNode": "node_model_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "chatModel"
+    },
+    {
+      "id": "edge_attach_memory",
+      "edgeKind": "attachment",
+      "attachmentType": "memory",
+      "sourceNode": "node_memory_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "memory"
+    },
+    {
+      "id": "edge_attach_call_log",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_call_log_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    },
+    {
+      "id": "edge_attach_validate",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_validate_booking_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    },
+    {
+      "id": "edge_attach_confirm",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_confirm_booking_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    },
+    {
+      "id": "edge_attach_notify",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_restaurant_notify_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    },
+    {
+      "id": "edge_attach_speak",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_voice_speak_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    }
+  ]
+}

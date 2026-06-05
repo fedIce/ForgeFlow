@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "11111111-1111-1111-1111-111111111111",
+  "name": "Linear Flow",
+  "description": "Trigger -> Action -> Notify",
+  "entrypoints": ["node_trigger_1"],
+  "nodes": [
+    {
+      "id": "node_trigger_1",
+      "type": "trigger.webhook",
+      "config": { "path": "/bookings" }
+    },
+    {
+      "id": "node_action_1",
+      "type": "action.transform",
+      "config": {
+        "uppercaseAliases": {
+          "customer_name": "formatted_name"
+        }
+      },
+      "inputBindings": {
+        "customer_name": "{{node_trigger_1.output.customer_name}}",
+        "party_size": "{{node_trigger_1.output.party_size}}"
+      }
+    },
+    {
+      "id": "node_notify_1",
+      "type": "action.notify",
+      "inputBindings": {
+        "message": "New booking for {{node_action_1.output.formatted_name}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_action_1"
+    },
+    {
+      "id": "edge_2",
+      "sourceNode": "node_action_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_notify_1"
+    }
+  ],
+  "metadata": {
+    "tenantId": "660e8400-e29b-41d4-a716-446655440000",
+    "tags": ["fixture", "linear"]
+  }
+}

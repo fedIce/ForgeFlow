@@ -1,0 +1,25 @@
+{
+  "name": "flowforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlowForge Layer 1 — Core Engine & Data Infrastructure",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @flowforge/contracts && npm run build -w @flowforge/storage && npm run build -w @flowforge/engine && npm run build -w @flowforge/plugin-sdk && npm run build -w @flowforge/canvas-core && npm run build -w @flowforge/agent-runtime && npm run build -w @flowforge/google && npm run build -w @flowforge/whatsapp-web && npm run build -w @flowforge/plugins && npm run build -w @flowforge/ingress && npm run build -w @flowforge/widget-booking && npm run build -w @flowforge/ai && npm run build -w @flowforge/cli && npm run build -w @flowforge/api && npm run build -w @flowforge/studio",
+    "test": "npm run test --workspaces --if-present",
+    "test:integration": "npm run test:integration -w @flowforge/engine",
+    "migrate": "node scripts/migrate.js",
+    "dev:api": "npm run build -w @flowforge/storage && npm run build -w @flowforge/whatsapp-web && npm run build -w @flowforge/api && npm run start -w @flowforge/api",
+    "dev:studio": "npm run dev -w @flowforge/studio",
+    "lint": "tsc --noEmit -p packages/contracts && tsc --noEmit -p packages/storage && tsc --noEmit -p packages/engine && tsc --noEmit -p packages/plugin-sdk && tsc --noEmit -p packages/plugins && tsc --noEmit -p packages/cli && tsc --noEmit -p packages/canvas-core && tsc --noEmit -p packages/api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "manifest": {
+    "id": "action.http",
+    "name": "HTTP Request",
+    "version": "1.0.0",
+    "description": "Sample HTTP action plugin for CLI validation",
+    "category": "action",
+    "compatibleWorkflowSchema": [
+      "1.0.0"
+    ],
+    "entry": "./handler.js",
+    "ai_hints": {
+      "natural_language_keywords": [
+        "http",
+        "request",
+        "api",
+        "fetch"
+      ],
+      "purpose_description": "Makes an HTTP request to an external API"
+    },
+    "inputs": {
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE"
+          ]
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "outputs": {
+      "properties": {
+        "statusCode": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "object"
+        }
+      }
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "baseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "headers": {
+          "type": "object"
+        }
+      }
+    },
+    "auth": {
+      "type": "api_key",
+      "scopes": [
+        "http:write"
+      ]
+    },
+    "runtime": {
+      "isolation": "worker",
+      "timeoutMs": 30000
+    }
+  },
+  "files": {
+    "manifest.json": "{\n  \"id\": \"action.http\",\n  \"name\": \"HTTP Request\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Sample HTTP action plugin for CLI validation\",\n  \"category\": \"action\",\n  \"compatibleWorkflowSchema\": [\"1.0.0\"],\n  \"entry\": \"./handler.js\",\n  \"ai_hints\": {\n    \"natural_language_keywords\": [\"http\", \"request\", \"api\", \"fetch\"],\n    \"purpose_description\": \"Makes an HTTP request to an external API\"\n  },\n  \"inputs\": {\n    \"properties\": {\n      \"url\": { \"type\": \"string\" },\n      \"method\": { \"type\": \"string\", \"enum\": [\"GET\", \"POST\", \"PUT\", \"DELETE\"] },\n      \"body\": { \"type\": \"object\" }\n    },\n    \"required\": [\"url\"]\n  },\n  \"outputs\": {\n    \"properties\": {\n      \"statusCode\": { \"type\": \"integer\" },\n      \"body\": { \"type\": \"object\" }\n    }\n  },\n  \"configSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"baseUrl\": { \"type\": \"string\", \"format\": \"uri\" },\n      \"headers\": { \"type\": \"object\" }\n    }\n  },\n  \"auth\": {\n    \"type\": \"api_key\",\n    \"scopes\": [\"http:write\"]\n  },\n  \"runtime\": {\n    \"isolation\": \"worker\",\n    \"timeoutMs\": 30000\n  }\n}\n",
+    "./handler.js": "export async function handle(_input, _ctx) {\n  return { status: 'success', output: { statusCode: 200, body: {} } };\n}\n"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+data/
+*.log
+.DS_Store
+packages/cli/.test-output/
+packages/cli/dist/plugins/

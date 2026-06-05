@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "00000000-0000-4000-8000-000000000099",
+  "name": "Maintenance Agent (template)",
+  "description": "Webhook → Tools Agent with Gemini, memory, Sheets append, and Gmail send",
+  "entrypoints": ["node_trigger_1"],
+  "nodes": [
+    { "id": "node_trigger_1", "type": "trigger.webhook" },
+    {
+      "id": "node_ai_1",
+      "type": "ai_agent.tools",
+      "config": {
+        "promptSource": "fromInput",
+        "systemMessage": "You are a helpful assistant for a small building maintenance company. Use attached tools to fulfill requests.",
+        "sessionId": "{{node_trigger_1.output.body.from}}",
+        "maxIterations": 10,
+        "autofillToolConfig": true
+      }
+    },
+    {
+      "id": "node_model_1",
+      "type": "ai_model.gemini",
+      "config": { "credentialRef": "default", "model": "gemini-2.5-flash", "temperature": 0.2 }
+    },
+    {
+      "id": "node_memory_1",
+      "type": "ai_memory.window",
+      "config": { "windowSize": 10 }
+    },
+    {
+      "id": "node_sheets_1",
+      "type": "action.google.sheets",
+      "config": {
+        "credentialRef": "default",
+        "operation": "append",
+        "spreadsheetId": "",
+        "sheetName": "Sheet1",
+        "range": "Sheet1!A:Z",
+        "allowAgentAutofill": true
+      }
+    },
+    {
+      "id": "node_gmail_1",
+      "type": "action.gmail.send",
+      "config": { "credentialRef": "default", "allowAgentAutofill": true }
+    },
+    { "id": "node_notify_1", "type": "action.notify" }
+  ],
+  "edges": [
+    {
+      "id": "edge_exec_1",
+      "edgeKind": "execution",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_ai_1",
+      "targetHandle": "default"
+    },
+    {
+      "id": "edge_exec_2",
+      "edgeKind": "execution",
+      "sourceNode": "node_ai_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_notify_1",
+      "targetHandle": "default"
+    },
+    {
+      "id": "edge_attach_model",
+      "edgeKind": "attachment",
+      "attachmentType": "chatModel",
+      "sourceNode": "node_model_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "chatModel"
+    },
+    {
+      "id": "edge_attach_memory",
+      "edgeKind": "attachment",
+      "attachmentType": "memory",
+      "sourceNode": "node_memory_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "memory"
+    },
+    {
+      "id": "edge_attach_sheets",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_sheets_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    },
+    {
+      "id": "edge_attach_gmail",
+      "edgeKind": "attachment",
+      "attachmentType": "tool",
+      "sourceNode": "node_gmail_1",
+      "sourceHandle": "attachment",
+      "targetNode": "node_ai_1",
+      "targetHandle": "tool"
+    }
+  ]
+}

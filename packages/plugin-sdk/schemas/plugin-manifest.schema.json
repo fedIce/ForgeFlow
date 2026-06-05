@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowforge.dev/schemas/plugin-manifest/v1.json",
+  "title": "FlowForgePluginManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "maxLength": 4096 },
+    "category": {
+      "type": "string",
+      "enum": ["trigger", "action", "ai_agent", "utility", "data_store"]
+    },
+    "compatibleWorkflowSchema": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+    },
+    "entry": {
+      "type": "string",
+      "description": "Handler module path relative to plugin package root"
+    },
+    "icon": { "type": "string" },
+    "ai_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "natural_language_keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "purpose_description": { "type": "string", "minLength": 1 }
+      },
+      "required": ["natural_language_keywords", "purpose_description"]
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "properties": { "type": "object", "additionalProperties": true },
+        "required": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["properties"]
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "properties": { "type": "object", "additionalProperties": true },
+        "required": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["properties"]
+    },
+    "configSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "JSON Schema for static node config (Layer 3 form rendering)"
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["oauth2", "api_key", "basic", "custom"] },
+        "scopes": { "type": "array", "items": { "type": "string" } },
+        "refreshable": { "type": "boolean", "default": false }
+      },
+      "required": ["type"]
+    },
+    "webhooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pathTemplate": { "type": "string" },
+        "methods": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isolation": { "type": "string", "enum": ["worker", "subprocess", "inline"] },
+        "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 300000, "default": 30000 },
+        "maxOutputBytes": { "type": "integer", "minimum": 1024, "maximum": 1048576, "default": 262144 }
+      }
+    },
+    "agentCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string", "enum": ["orchestrator", "chatModel", "memory", "tool"] },
+        "attachmentPort": { "type": "string", "enum": ["chatModel", "memory", "tool"] },
+        "acceptsAttachments": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["chatModel", "memory", "tool"] }
+        },
+        "toolCapable": { "type": "boolean" },
+        "channelDelivery": { "type": "string", "enum": ["voice", "sms", "whatsapp"] }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "category",
+    "compatibleWorkflowSchema",
+    "entry",
+    "ai_hints",
+    "inputs",
+    "outputs"
+  ]
+}

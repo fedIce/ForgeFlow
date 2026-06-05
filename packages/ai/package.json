@@ -1,0 +1,28 @@
+{
+  "name": "@flowforge/ai",
+  "version": "0.1.0",
+  "description": "FlowForge Layer 4 NL-to-WorkflowScript compiler",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@flowforge/contracts": "0.1.0",
+    "@flowforge/plugin-sdk": "0.1.0"
+  },
+  "devDependencies": {
+    "@flowforge/plugins": "0.1.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

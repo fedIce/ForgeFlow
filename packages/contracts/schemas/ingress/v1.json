@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowforge.dev/schemas/ingress/v1.json",
+  "title": "FlowForgeNormalizedEventEnvelopeV1",
+  "description": "Normalized ingress contract. All inbound channels must produce this envelope before entering the engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event identifier for idempotency"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Client-supplied idempotency key; duplicates are rejected"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workflowId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional pinned version; if omitted, active version is resolved"
+    },
+    "entrypointNodeId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["webhook", "api", "widget", "manual", "internal"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Raw channel payload normalized to JSON object"
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "idempotencyKey",
+    "tenantId",
+    "workflowId",
+    "entrypointNodeId",
+    "channel",
+    "payload",
+    "receivedAt"
+  ]
+}

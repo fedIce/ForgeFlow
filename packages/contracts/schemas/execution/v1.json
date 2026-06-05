@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowforge.dev/schemas/execution/v1.json",
+  "title": "FlowForgeNodeExecutionContractV1",
+  "description": "Execution boundary contract between engine and node executors (Layer 2 plugins).",
+  "definitions": {
+    "nodeExecutionInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runId": { "type": "string", "format": "uuid" },
+        "nodeId": { "type": "string" },
+        "nodeType": { "type": "string" },
+        "tenantId": { "type": "string", "format": "uuid" },
+        "attempt": { "type": "integer", "minimum": 1 },
+        "config": { "type": "object", "additionalProperties": true },
+        "inputContext": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Hydrated input after token resolution"
+        },
+        "upstreamOutputs": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Map of nodeId -> output from prior steps"
+        }
+      },
+      "required": ["runId", "nodeId", "nodeType", "tenantId", "attempt", "inputContext"]
+    },
+    "nodeExecutionOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["success", "error", "skipped"]
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "error": { "$ref": "#/definitions/errorEnvelope" },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "durationMs": { "type": "number", "minimum": 0 },
+            "retryCount": { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      "required": ["status"]
+    },
+    "errorEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "details": { "type": "object", "additionalProperties": true },
+        "retryable": { "type": "boolean", "default": false },
+        "stack": { "type": "string" }
+      },
+      "required": ["code", "message"]
+    },
+    "runStatus": {
+      "type": "string",
+      "enum": ["pending", "running", "completed", "failed", "cancelled"]
+    },
+    "stepStatus": {
+      "type": "string",
+      "enum": ["pending", "running", "success", "error", "skipped", "retrying"]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "22222222-2222-2222-2222-222222222222",
+  "name": "Branch Flow",
+  "description": "Trigger -> Validate with success/error branches",
+  "entrypoints": ["node_trigger_1"],
+  "nodes": [
+    {
+      "id": "node_trigger_1",
+      "type": "trigger.webhook",
+      "config": { "path": "/orders" }
+    },
+    {
+      "id": "node_validate_1",
+      "type": "action.validate",
+      "inputBindings": {
+        "amount": "{{node_trigger_1.output.amount}}"
+      },
+      "retryPolicy": { "maxAttempts": 3, "backoffMs": 500, "backoffMultiplier": 2 }
+    },
+    {
+      "id": "node_success_1",
+      "type": "action.notify",
+      "inputBindings": {
+        "message": "Order approved: {{node_validate_1.output.order_id}}"
+      }
+    },
+    {
+      "id": "node_error_1",
+      "type": "action.notify",
+      "inputBindings": {
+        "message": "Order rejected: {{node_validate_1.error.message}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "sourceNode": "node_trigger_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_validate_1"
+    },
+    {
+      "id": "edge_2",
+      "sourceNode": "node_validate_1",
+      "sourceHandle": "onSuccess",
+      "targetNode": "node_success_1"
+    },
+    {
+      "id": "edge_3",
+      "sourceNode": "node_validate_1",
+      "sourceHandle": "onError",
+      "targetNode": "node_error_1"
+    }
+  ],
+  "metadata": {
+    "tenantId": "660e8400-e29b-41d4-a716-446655440000",
+    "tags": ["fixture", "branch"]
+  }
+}

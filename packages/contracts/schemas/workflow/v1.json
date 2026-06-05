@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowforge.dev/schemas/workflow/v1.json",
+  "title": "FlowForgeWorkflowScriptV1",
+  "description": "Canonical workflow graph representation. Engine accepts only this schema; UI-specific fields are excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Workflow script schema version for compatibility validation"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique workflow identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "entrypoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      },
+      "description": "Node IDs that serve as workflow entry triggers"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "tenantId": { "type": "string", "format": "uuid" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "required": ["schemaVersion", "id", "name", "entrypoints", "nodes", "edges"],
+  "definitions": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*(\\.[a-z0-9][a-z0-9._-]*)*$",
+          "description": "Plugin type identifier, e.g. trigger.webhook or ai_agent.tools"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Static node configuration set at design time"
+        },
+        "inputBindings": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Dynamic input mappings; values may contain {{token}} placeholders"
+        },
+        "retryPolicy": { "$ref": "#/definitions/retryPolicy" }
+      },
+      "required": ["id", "type"]
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "edgeKind": {
+          "type": "string",
+          "enum": ["execution", "attachment"],
+          "default": "execution"
+        },
+        "attachmentType": {
+          "type": "string",
+          "enum": ["chatModel", "memory", "tool"]
+        },
+        "sourceNode": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "sourceHandle": {
+          "type": "string",
+          "enum": ["onSuccess", "onError", "default", "attachment"],
+          "default": "default"
+        },
+        "targetNode": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "targetHandle": {
+          "type": "string",
+          "default": "default"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Optional edge-level conditions evaluated at runtime"
+        }
+      },
+      "required": ["id", "sourceNode", "targetNode"]
+    },
+    "retryPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 3
+        },
+        "backoffMs": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1000
+        },
+        "backoffMultiplier": {
+          "type": "number",
+          "minimum": 1,
+          "default": 2
+        }
+      }
+    }
+  }
+}
