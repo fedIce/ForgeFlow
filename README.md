@@ -1,3 +1,6 @@
+<img width="800" height="410" alt="ezgif-7290f4990ca6472b" src="https://github.com/user-attachments/assets/b1e3a0a2-3640-4d47-b446-686923a82094" />
+
+
 # FlowForge — Layer 1–4 Foundation
 
 Core Engine, Plugin SDK, Visual Studio, and NL Workflow Compiler for the FlowForge workflow automation platform.
